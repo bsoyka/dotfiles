@@ -1,22 +1,29 @@
 # TODO: UMN AnyConnect / Cisco Secure Client: https://it.umn.edu/services-technologies/virtual-private-network-vpn
 # TODO: Cricut Design Space: https://design.cricut.com/
+# TODO: AfterShoot: https://aftershoot.com/
+# TODO: SimUText: https://simbio.com/
+# TODO: Vectoraster: https://www.lostminds.com/vectoraster/
 
 tap "bsoyka/extras"
+tap "darrylmorley/whatcable"
 
 brew "age"           # encryption
 brew "awscli"        # Amazon Web Services CLI
 brew "bat"           # file viewer (cat alternative)
 brew "chezmoi"       # dotfile manager
 brew "cloc"          # count lines of code
+brew "croc"          # file transfer between computers
 brew "direnv"        # environment variable automation
 brew "eza"           # file structure viewer (ls alternative)
 brew "fd"            # find alternative
 brew "fish"          # shell
 brew "fzf"           # fuzzy finder
 brew "gh"            # GitHub interface
+brew "ghostscript"   # PostScript and PDF interpreter
 brew "git"           # version control
 brew "glow"          # Markdown previewer
 brew "gnupg"         # OpenPGP implementation
+brew "hashicorp/tap/terraform"  # infrastructure as code
 brew "httpie"        # curl alternative
 brew "hyperfine"     # benchmarking tool
 brew "imagemagick"   # image processing
@@ -37,6 +44,7 @@ brew "topgrade"      # mass upgrade tool
 brew "tree"          # directory tree viewer
 brew "uv"            # Python package and project manager
 brew "wget"          # internet file retriever
+brew "xh"            # HTTP client
 brew "zoxide"        # navigation shortcut tool
 
 cask "1password"
@@ -65,12 +73,17 @@ cask "keybase"
 cask "label-live"
 cask "launchcontrol"
 cask "libreoffice"
+cask "logi-options+"
+cask "mattermost"
+cask "notion"
 cask "obs"
 cask "obsidian"
 cask "openrocket"
 cask "orbstack"
 cask "parallels"
 cask "pingid"
+cask "qflipper"
+cask "raycast"
 cask "readdle-spark"
 cask "setapp"
 cask "shottr"
@@ -82,7 +95,9 @@ cask "stats"
 cask "tailscale-app"
 cask "topaz-photo"
 cask "vitalsource-bookshelf"
+cask "whatcable" # from darrylmorley/whatcable
 cask "windows-app"
+cask "wispr-flow"
 cask "yubico-authenticator"
 cask "zed"
 cask "zoom"
