@@ -1,6 +1,6 @@
 function sync-photos
     set local_dir "/Volumes/Baymax/Photography Archives"
-    set remote_dir "s3://soyka-photo-archives"
+    set remote_dir ":s3,provider=AWS,env_auth=true,region=us-east-2:soyka-photo-archives"
 
     # Make sure the local directory exists (currently attached)
     if test -d $local_dir
@@ -16,11 +16,12 @@ function sync-photos
     echo "Cleaning .DS_Store files..."
     find $local_dir -name ".DS_Store" -delete
 
+    # copy (not sync) so files removed locally are never deleted from the archive
     echo "Backing up to AWS S3..."
-    set -lx LDFLAGS "-L/opt/homebrew/opt/expat/lib $LDFLAGS"
-    set -lx CPPFLAGS "-I/opt/homebrew/opt/expat/include $CPPFLAGS"
-    set -lx DYLD_LIBRARY_PATH "/opt/homebrew/opt/expat/lib:$DYLD_LIBRARY_PATH"
-    aws s3 sync $local_dir $remote_dir
+    rclone copy $local_dir $remote_dir \
+        --checksum --fast-list --progress \
+        --exclude "._*" --exclude ".DS_Store" \
+        $argv
 
     echo "Sync complete!"
 end
