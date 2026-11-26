@@ -3,6 +3,7 @@ set -U fish_greeting
 
 fish_add_path ~/.local/bin
 fish_add_path /opt/homebrew/opt/llvm/bin
+/opt/homebrew/bin/brew shellenv fish | source
 
 source ~/.config/fish/secrets.fish
 
