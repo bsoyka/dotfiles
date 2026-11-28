@@ -1,3 +1,22 @@
 [default]
-login_session = arn:aws:iam::685873929017:root
+sso_session = bsoyka
+sso_account_id = 685873929017
+sso_role_name = ReadOnlyAccess
+region = us-east-1
+
+[sso-session bsoyka]
+sso_start_url = https://ssoins-72230e48ef3831fb.portal.us-east-1.app.aws
+sso_region = us-east-1
+sso_registration_scopes = sso:account:access
+
+[profile readonly]
+sso_session = bsoyka
+sso_account_id = 685873929017
+sso_role_name = ReadOnlyAccess
+region = us-east-1
+
+[profile admin]
+sso_session = bsoyka
+sso_account_id = 685873929017
+sso_role_name = AdministratorAccess
 region = us-east-1
